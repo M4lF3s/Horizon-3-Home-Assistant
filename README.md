@@ -9,21 +9,31 @@ An unofficial custom integration for controlling a JBL Horizon 3 clock over your
 - A JBL Horizon 3 and a BLE-capable ESP32 running the [Horizon 3 Bridge firmware](https://github.com/M4lF3s/Horizon-3-Bridge). Follow its setup instructions and wait for `MQTT online` in the ESP32 serial monitor.
 - Home Assistant’s built-in **MQTT** integration connected to the same broker as the ESP32. Use an authenticated broker on a trusted LAN; do not expose the broker to the internet.
 
-## Install with HACS
+## Install with Marketplace (Home Assistant 2026.11 or newer)
 
-1. In Home Assistant, open [HACS](https://www.hacs.xyz/docs/use/). From the three-dot menu, select **Custom repositories**.
-2. Enter `https://github.com/M4lF3s/Horizon-3-Home-Assistant`, choose **Integration** as the category, and select **Add**.
-3. Find **JBL Horizon 3** in HACS, download it, and restart Home Assistant.
-4. Go to **Settings → Devices & services → Add integration → JBL Horizon 3**. Enter the bridge’s `BRIDGE_ID` (`bedside` by default).
+1. Go to **Settings → Marketplace → Add from link**. Connect GitHub if prompted.
+2. Paste `https://github.com/M4lF3s/Horizon-3-Home-Assistant` and select **Add**. If prompted for a type, select **Integration**.
+3. Open **JBL Horizon 3** in Marketplace and select **Install**. Restart Home Assistant if prompted.
 
-If you already installed the component manually, keep your existing Home Assistant integration entry. After HACS downloads the files to the same location and you restart, there’s no need to add the entry again.
+Use [Marketplace](https://next.home-assistant.io/integrations/marketplace/#custom-repositories), not **Settings → Apps → Install app → Repositories**. This is a custom integration, not a Home Assistant app (formerly called an add-on). The GitHub URL above uses the repository’s current spelling, `Assistnat`.
 
 <details>
-<summary>Manual installation without HACS</summary>
+<summary>Home Assistant 2026.10 or earlier (HACS)</summary>
 
-Copy [`custom_components/jbl_horizon3`](custom_components/jbl_horizon3) into Home Assistant’s `/config/custom_components/` so the manifest is at `/config/custom_components/jbl_horizon3/manifest.json`. Restart Home Assistant, then follow step 4 above.
+In [HACS](https://www.hacs.xyz/docs/use/), open **⋮ → Custom repositories**, paste the same GitHub URL, select **Integration**, and add it. Download **JBL Horizon 3** and restart Home Assistant.
 
 </details>
+
+<details>
+<summary>Manual installation</summary>
+
+Copy [`custom_components/jbl_horizon3`](custom_components/jbl_horizon3) into Home Assistant’s `/config/custom_components/` so the manifest is at `/config/custom_components/jbl_horizon3/manifest.json`. Restart Home Assistant.
+
+</details>
+
+## Set up the integration
+
+Go to **Settings → Devices & services → Add integration → JBL Horizon 3** and enter the bridge’s `BRIDGE_ID` (`bedside` by default). If you’ve already configured the integration, keep your existing entry; there’s no need to add it again.
 
 ## Controls
 
