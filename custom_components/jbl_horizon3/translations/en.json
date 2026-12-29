@@ -1,0 +1,33 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect your Horizon 3 bridge",
+        "description": "Enter the bridge ID from the ESP32's secrets.h. The bridge and Home Assistant must use the same MQTT broker.",
+        "data": {"bridge_id": "Bridge ID"}
+      }
+    },
+    "error": {"invalid_bridge_id": "Use 1–32 lowercase letters, digits, hyphens or underscores."},
+    "abort": {"mqtt_required": "Set up Home Assistant's MQTT integration first.", "already_configured": "This bridge is already configured."}
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Clock time sync",
+        "description": "Saving sets the clock once, even if auto-update is off, and selects Mobile Phone as the clock’s time source. Auto-update only controls future Bluetooth reconnects. Requires updated ESP32 bridge firmware.",
+        "data": {
+          "auto_sync_time": "Auto-update time on connect",
+          "ntp_server": "NTP server",
+          "time_zone": "Time zone"
+        },
+        "data_description": {
+          "ntp_server": "Host name or IPv4 address reachable from the ESP32 on UDP port 123."
+        }
+      }
+    },
+    "error": {
+      "invalid_ntp_server": "Enter a host name or IPv4 address without a URL, port, or trailing dot.",
+      "invalid_time_zone": "Select a time zone from the list."
+    }
+  }
+}
